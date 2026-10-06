@@ -40,7 +40,7 @@ Legend:
 | pfSense WAN           | Internet access | 172.31.90.18/24    | stuWan           | 172.31.90.254   | 172.31.90.254   |
 | pfSense LAN (MGM)     | Management      | 172.31.80.218/24   | stuMgm           | -                | -                |
 | pfSense OPT1 (VMNet)  | VM network       | 10.18.0.254/24      | VLAN 180         | -                | -                |
-| Proxmox VE             | Hypervisor       | 172.31.80.18/24     | stuMgm           | 172.31.80.254   | 172.31.80.254   |
+| Proxmox VE             | Hypervisor       | 172.31.90.18/24     | stuMgm           | 172.31.90.254   | 172.31.90.254   |
 | VLAN 180                | VM subnet        | 10.18.0.0/24        | VLAN 180         | 10.18.0.254     | 8.8.8.8          |
  
 ---
@@ -93,8 +93,8 @@ Legend:
  
 2. Install Proxmox VE with the graphical installer:
    - **Disk:** 8 GB
-   - **IP address:** `172.31.80.18/24`
-   - **Gateway/DNS:** `172.31.80.254`
+   - **IP address:** `172.31.90.18/24`
+   - **Gateway/DNS:** `172.31.90.254`
    - **FQDN:** `hyps1801.lab.ephec-ti.be`
 3. Connect to the Proxmox GUI:
    `https://172.31.80.18:8006`
