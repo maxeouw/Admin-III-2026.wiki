@@ -62,6 +62,9 @@ Legend:
 5. Once installation is complete:
    - Rename LAN → MGM and OPT1 → VMNet
    - Disable DHCP on all interfaces
+
+<img width="756" height="399" alt="image" src="https://github.com/user-attachments/assets/89d9777f-955e-4908-802a-249b59de95a2" />
+
 ---
  
 ### Step 2 – Network Configuration and VLAN Setup on pfSense
@@ -78,6 +81,8 @@ Legend:
    - Ping `www.google.com` from Proxmox (internet connectivity)
    - Access the pfSense GUI from the Jump Server via `172.31.80.218`
 <!-- Add a screenshot of the pfSense GUI / rules here -->
+
+<img width="740" height="437" alt="image" src="https://github.com/user-attachments/assets/2f67599d-8cc8-4d73-9f8b-0407cd3a2d95" />
  
 ---
  
@@ -93,6 +98,9 @@ Legend:
    - **FQDN:** `hyps1801.lab.ephec-ti.be`
 3. Connect to the Proxmox GUI:
    `https://172.31.80.18:8006`
+
+<img width="745" height="408" alt="image" src="https://github.com/user-attachments/assets/e700d4ad-105d-4337-b5b8-140973122960" />
+
 ---
  
 ### Step 4 – Network Configuration in Proxmox
