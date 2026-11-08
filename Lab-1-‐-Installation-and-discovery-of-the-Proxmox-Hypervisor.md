@@ -134,7 +134,7 @@ Your VLAN ID is `GID0`, which gives **`180`** for group 18 (e.g. group 5 would h
  
 ### Step 5 – Network Configuration in Proxmox
  
-1. Create a **Linux Bridge** named `vmnets`:
+1. Create a **Linux Bridge** named `lan`:
    - No IP address
    - VLAN aware: enabled
    - Linked interface: `stuVmNet`
@@ -148,7 +148,7 @@ Your VLAN ID is `GID0`, which gives **`180`** for group 18 (e.g. group 5 would h
 <img width="1096" height="612" alt="image" src="https://github.com/user-attachments/assets/2a7b5034-828f-459f-af8e-a9eed354d28e" />
 
 4. Download a Debian NetInstall ISO:
-   [https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso](https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso)
+   https://saimei.ftp.acc.umu.se/debian-cd/current/amd64/iso-cd/debian-13.7.0-amd64-netinst.iso
 
 <img width="1095" height="615" alt="image" src="https://github.com/user-attachments/assets/29ece2ee-3fba-4e89-ae8a-5d91a74a357e" /> 
 ---
