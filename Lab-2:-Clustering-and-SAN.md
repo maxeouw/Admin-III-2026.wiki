@@ -22,13 +22,16 @@ In this lab, you build a **Proxmox cluster** from two hypervisors and connect it
 ### 1. Two Debian VMs
  
 Create a second Debian VM (in addition to the one from the previous lab). It will be used for validation.
+
+We cloned the previous one
  
 <img width="1152" height="620" alt="image" src="https://github.com/user-attachments/assets/dedb11ca-9bac-4e92-b636-01b4cb92bdf8" /> 
+
 ### 2. Install a second Proxmox
  
 Install Proxmox on the new machine as in the previous lab.
  
-- IP address: add **100** to the last octet of the first hypervisor's IP (`172.80.30.18` → `172.80.30.118`).
+- IP address: add **100** to the last octet of the first hypervisor's IP (`172.80.30.18` -> `172.80.30.118`).
 - Put the IP on the interface attached to the **`mgmt`** bridge (not `lan`).
  
 <img width="1099" height="621" alt="image" src="https://github.com/user-attachments/assets/1da68761-f535-4c3e-b185-0c5d19835521" /> 
@@ -44,14 +47,7 @@ Install Proxmox on the new machine as in the previous lab.
 ## Instructions
  
 ### Network preparation
- 
-#### 4. Interface table (per hypervisor)
 
-| Hypervisor | MAC address | Linux name | Linux bridge |
-|------------|-------------|------------|--------------|
-| hyp 1      |             |            |              |
-| hyp 2      |             |            |              |
- 
 #### 5. Create the three new Linux bridges (on each Proxmox)
  
 | Bridge      | IP (hyp 1)        | IP (hyp 2)         | Physical interface / network | Other settings    |
@@ -82,7 +78,7 @@ Install Proxmox on the new machine as in the previous lab.
  
 ### Creation of the cluster
  
-> ⚠️ Proxmox does not allow modifying or deleting a cluster after creation. If you make a mistake, you must reinstall the hypervisors and redo all the labs.
+> We had to be careful because as mentionned in the lab pdf, Proxmox does not allow modifying or deleting a cluster after creation. If we make a mistake, we must reinstall the hypervisors and redo all the labs.
  
 #### 6. Create the cluster (on the first hypervisor, the one that already has VMs)
  
@@ -135,7 +131,8 @@ You now have a working Proxmox cluster.
 #### 12. Migrate one VM to the new hypervisor
  
 Right-click the VM > **Migrate** > choose the other node.
-⚠️ Choose the **new LVM** as the destination storage.
+
+Choose the **new LVM** as the destination storage.
  
 <img width="1101" height="618" alt="image" src="https://github.com/user-attachments/assets/89cb6be8-6fb0-460b-97b4-ffd5dbd5d233" />
  
