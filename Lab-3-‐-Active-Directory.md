@@ -104,6 +104,7 @@ The server and the client must be in **different subnets**, routed by pfSense. O
 - VirtIO drivers: `https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso`
 <!-- screenshot 4 -->
 <img width="1099" height="620" alt="image" src="https://github.com/user-attachments/assets/81cd2124-619e-465b-bf62-95cf1f81b268" />
+
 > The same can be done from the Shell of the hypervisor: `wget -O /mnt/pve/iso18/template/iso/WS2025.iso "<url>"`. Check that the Windows ISO is several GB; if it is much smaller, the download is incomplete.
  
 #### Create the two VMs
@@ -222,7 +223,7 @@ dcdiag /test:DNS
 
 <img width="640" height="530" alt="image" src="https://github.com/user-attachments/assets/39f48229-a19a-4fca-bd15-1a4e2a92fbc5" />
 
-> The Computer name was changed here
+> The Server name is not accurate here, it was changed afterwords.
 
 #### 8. DNS and DHCP consoles
  
@@ -290,8 +291,7 @@ On `CLI18`.
  
 #### 13. Configure the DNS and join the domain
  
-1. Install the VirtIO drivers (`virtio-win-guest-tools.exe`) and set the network: IP `10.18.1.10`, mask `255.255.255.0`, gateway `10.18.1.254`, **DNS `10.18.0.10`** (the AD server).
-2. Check connectivity and name resolution:
+1. Check connectivity and name resolution:
 ```
 ping 10.18.1.254
 ping 10.18.0.10
@@ -300,7 +300,7 @@ nslookup g18.lab
 
 <img width="1914" height="999" alt="image" src="https://github.com/user-attachments/assets/ada1e7b5-9262-44be-871c-6c692345e09b" />
 
-3. `Settings > System > About > Domain or workgroup > Change` > **Domain** `g18.lab`. Authenticate with `G18\Administrator`, then restart.
+2. `Settings > System > About > Domain or workgroup > Change` > **Domain** `g18.lab`. Authenticate with `G18\Administrator`, then restart.
 > The ping to the DC only works if the ICMP echo is allowed in the Windows firewall of the DC: `Enable-NetFirewallRule -DisplayGroup "File and Printer Sharing"`.
 
 <img width="974" height="616" alt="image" src="https://github.com/user-attachments/assets/338e33cb-e7c6-4899-8231-3d3fe01de70d" />
