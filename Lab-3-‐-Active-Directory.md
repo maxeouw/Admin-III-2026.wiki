@@ -267,7 +267,6 @@ g18.lab
  
 `G18 > users` > right-click > `New > User`
  
-- First name `Sean`, last name `Vergauwen`, user logon name **`svergauwen`**
 - Choose a complex password, untick **User must change password at next logon**
 
 <img width="933" height="582" alt="image" src="https://github.com/user-attachments/assets/b480e42d-f501-40b6-8bc2-f90ffdb27064" />
