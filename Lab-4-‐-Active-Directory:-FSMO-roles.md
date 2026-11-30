@@ -51,9 +51,6 @@ Creating the second domain is itself the Domain Naming Master test. The domain w
 
 <img width="643" alt="image" src="https://github.com/user-attachments/assets/e4c33e53-e9f9-456b-99ca-af043aa30c29" />
 
-<!-- 📸 Screenshot 3: AD Domains and Trusts, with g18.lab and child.g18.lab -->
-<!-- 📸 Screenshot 4: ADUC → right-click g18.lab → Operations Masters, showing dcs1801 as the role holder -->
-
 ---
 
 ### FSMO
@@ -99,7 +96,7 @@ There is only **one writable copy of the schema in the forest**, held by the Sch
 **What do you see?**
 - With `dcs1801` off, the promotion wizard on `dcs1803` stops at the first page with:
   `Could not log onto the domain with the specified credential. Supply a valid credential and try again.`
-- Once `dcs1801` was back on, the domain `child.g18.lab` could be created (screenshot 3).
+- Once `dcs1801` was back on, the domain `child.g18.lab` could be created.
 
 **Why does the creation of the new domain fail?**
 Adding a domain modifies the list of domains of the forest, stored in the configuration partition. Only the Domain Naming Master is allowed to add or remove a domain. This guarantees that two domains with the same name can never exist. Without it, no domain can be created. Note that the *Active Directory Domains and Trusts* console only shows the role holder. A domain is always created by promoting a new DC.
@@ -143,11 +140,11 @@ A DC can keep creating objects with its own block even when the RID Master is of
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/0bfad9b4-4fcb-4055-a0f5-628e068e0433" />
 
 **What do you see?**
-- The password reset of `test01` on `dcs1802` works (screenshot 9).
+- The password reset of `test01` on `dcs1802` works.
 - When opening Group Policy Management, an error appears:
   `The specified domain controller could not be contacted. [...] The specified domain either does not exist or could not be contacted.`
   By default, this console connects to the PDC Emulator, which is off. We have to choose another DC to keep working.
-- Once `dcs1801` is back on, the change has been replicated: on `dcs1801`, the `pwdLastSet` attribute of `test01` shows 29/11/2026 5:54:49 PM, the time of the reset made on `dcs1802` (screenshot 11).
+- Once `dcs1801` is back on, the change has been replicated: on `dcs1801`, the `pwdLastSet` attribute of `test01` shows 29/11/2026 5:54:49 PM, the time of the reset made on `dcs1802`.
   While the PDC was off, the change only existed on `dcs1802`. A user logging on through another DC during that time could have been refused with the new password.
 
 **Why might password changes fail?**
@@ -173,15 +170,13 @@ A DC can keep creating objects with its own block even when the RID Master is of
 3. On `dcs1803`: create an OU `Moved` and move `childuser` into it.
 4. On `dcs1802`: *ADSI Edit → Default naming context → OU=G18 → OU=Groups → CN=cross_test → Properties → member*.
 
-<!-- 📸 Screenshot 12: Members tab of cross_test with childuser -->
-
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/64d8b75d-8348-4c2a-9c02-9fb1faee8758" />
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/520c2a9c-4efe-4e0d-b7e7-9276f29ea094" />
 
 **What do you see?**
-- The *Move* window of ADUC only shows the containers of `g18.lab`. An object cannot be moved to another domain with the standard tools: this requires a dedicated tool, such as ADMT (screenshot 13).
-- After moving `childuser` into the `Moved` OU of `child.g18.lab`, the `member` attribute of `cross_test`, read on `dcs1802`, shows `CN=childuser,OU=Moved,DC=child,DC=g18,DC=lab` (screenshot 14).
+- The *Move* window of ADUC only shows the containers of `g18.lab`. An object cannot be moved to another domain with the standard tools: this requires a dedicated tool, such as ADMT.
+- After moving `childuser` into the `Moved` OU of `child.g18.lab`, the `member` attribute of `cross_test`, read on `dcs1802`, shows `CN=childuser,OU=Moved,DC=child,DC=g18,DC=lab`.
   The reference is up to date, although the Infrastructure Master (`dcs1801`) is off.
 
 **Why might references to moved objects not be updated correctly?**
@@ -203,7 +198,7 @@ The **RID Master** and **PDC Emulator** roles were switched from `dcs1801` to `d
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/9ada3077-9003-4416-ad1d-df7eafaaf8fa" />
 
-**Result:** after the transfer, the *Operations Masters* window shows `dcs1802.g18.lab` as the holder of the RID Master and PDC Emulator roles (screenshot 16). The other three roles stay on `dcs1801`.
+**Result:** after the transfer, the *Operations Masters* window shows `dcs1802.g18.lab` as the holder of the RID Master and PDC Emulator roles. The other three roles stay on `dcs1801`.
 
 ---
 
