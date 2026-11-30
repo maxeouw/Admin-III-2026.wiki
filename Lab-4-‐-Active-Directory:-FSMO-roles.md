@@ -47,8 +47,10 @@ Active Directory is **multi-master**: every domain controller can write changes,
 A new VM, `dcs1803`, was installed with the AD DS role.
 Creating the second domain is itself the Domain Naming Master test. The domain was therefore created after that test, with every DC online: *Promote → Add a new domain to an existing forest → Child Domain*, parent `g18.lab`, name `child`.
 
-<img width="254" height="356" alt="image" src="https://github.com/user-attachments/assets/94edc276-fc9a-4f6f-aa5d-71f9bfcf0abf" />
-<img width="643" height="449" alt="image" src="https://github.com/user-attachments/assets/e4c33e53-e9f9-456b-99ca-af043aa30c29" />
+<img width="254" alt="image" src="https://github.com/user-attachments/assets/94edc276-fc9a-4f6f-aa5d-71f9bfcf0abf" />
+
+<img width="643" alt="image" src="https://github.com/user-attachments/assets/e4c33e53-e9f9-456b-99ca-af043aa30c29" />
+
 <!-- 📸 Screenshot 3: AD Domains and Trusts, with g18.lab and child.g18.lab -->
 <!-- 📸 Screenshot 4: ADUC → right-click g18.lab → Operations Masters, showing dcs1801 as the role holder -->
 
@@ -69,7 +71,7 @@ In every scenario, the role holder is `dcs1801`, which is **shut down from Proxm
 4. Fill in the attribute: cn `g18-TestAttribute`, attributeID `1.2.840.113556.1.8000.2554.18.1`, attributeSyntax `2.5.5.12`, oMSyntax `64`, isSingleValued `TRUE`.
 5. Click *Finish*.
 
-<img width="729" height="370" alt="image" src="https://github.com/user-attachments/assets/300137b6-4d87-46e3-a76d-c125d31b93df" />
+<img width="729" alt="image" src="https://github.com/user-attachments/assets/300137b6-4d87-46e3-a76d-c125d31b93df" />
 
 **What do you see?**
 The creation fails with:
@@ -92,7 +94,7 @@ There is only **one writable copy of the schema in the forest**, held by the Sch
 2. On `dcs1802`: *Tools → Active Directory Domains and Trusts* → right-click the root → *Operations Master*.
 3. On `dcs1803`: *Promote this server to a domain controller → Add a new domain to an existing forest* → Child Domain, parent `g18.lab`, name `child`, credentials `G18\Administrator`.
 
-<img width="1915" height="922" alt="image" src="https://github.com/user-attachments/assets/fcf2d98b-90c0-4ce4-aaea-8a6378389e1c" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/fcf2d98b-90c0-4ce4-aaea-8a6378389e1c" />
 
 **What do you see?**
 - With `dcs1801` off, the promotion wizard on `dcs1803` stops at the first page with:
@@ -113,7 +115,7 @@ Adding a domain modifies the list of domains of the forest, stored in the config
 2. On `dcs1802`: *ADUC → G18 → users → New → User* → `test01`.
 3. *Right-click test01 → Copy...* to create `test02` to `test10`.
 
-<img width="1910" height="818" alt="image" src="https://github.com/user-attachments/assets/a7fc5b53-0d5e-4cef-ae2c-7e19f9018128" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/a7fc5b53-0d5e-4cef-ae2c-7e19f9018128" />
 
 **What do you see?**
 The 10 users are created without any error, although the RID Master (`dcs1801`) is off.
@@ -136,8 +138,9 @@ A DC can keep creating objects with its own block even when the RID Master is of
 4. Turn `dcs1801` back on and wait a few minutes.
 5. On `dcs1801`: *ADUC → View → Advanced Features → test01 → Properties → Attribute Editor → pwdLastSet*, to check that the change has arrived.
 
-<img width="1922" height="845" alt="image" src="https://github.com/user-attachments/assets/cda1ff78-ccb1-4c19-95e3-f46790fdf6f8" />
-<img width="1919" height="772" alt="image" src="https://github.com/user-attachments/assets/0bfad9b4-4fcb-4055-a0f5-628e068e0433" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/cda1ff78-ccb1-4c19-95e3-f46790fdf6f8" />
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/0bfad9b4-4fcb-4055-a0f5-628e068e0433" />
 
 **What do you see?**
 - The password reset of `test01` on `dcs1802` works (screenshot 9).
@@ -171,8 +174,10 @@ A DC can keep creating objects with its own block even when the RID Master is of
 4. On `dcs1802`: *ADSI Edit → Default naming context → OU=G18 → OU=Groups → CN=cross_test → Properties → member*.
 
 <!-- 📸 Screenshot 12: Members tab of cross_test with childuser -->
-<img width="1911" height="763" alt="image" src="https://github.com/user-attachments/assets/64d8b75d-8348-4c2a-9c02-9fb1faee8758" />
-<img width="1913" height="750" alt="image" src="https://github.com/user-attachments/assets/520c2a9c-4efe-4e0d-b7e7-9276f29ea094" />
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/64d8b75d-8348-4c2a-9c02-9fb1faee8758" />
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/520c2a9c-4efe-4e0d-b7e7-9276f29ea094" />
 
 **What do you see?**
 - The *Move* window of ADUC only shows the containers of `g18.lab`. An object cannot be moved to another domain with the standard tools: this requires a dedicated tool, such as ADMT (screenshot 13).
@@ -194,8 +199,9 @@ The **RID Master** and **PDC Emulator** roles were switched from `dcs1801` to `d
 3. **RID** tab → *Change* → *Yes*.
 4. **PDC** tab → *Change* → *Yes*.
 
-<img width="1915" height="799" alt="image" src="https://github.com/user-attachments/assets/bbd44efa-8e70-4701-bee2-5fbdde13620f" />
-<img width="1921" height="810" alt="image" src="https://github.com/user-attachments/assets/9ada3077-9003-4416-ad1d-df7eafaaf8fa" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/bbd44efa-8e70-4701-bee2-5fbdde13620f" />
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/9ada3077-9003-4416-ad1d-df7eafaaf8fa" />
 
 **Result:** after the transfer, the *Operations Masters* window shows `dcs1802.g18.lab` as the holder of the RID Master and PDC Emulator roles (screenshot 16). The other three roles stay on `dcs1801`.
 
