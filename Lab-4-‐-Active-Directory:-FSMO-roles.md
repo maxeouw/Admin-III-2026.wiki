@@ -92,6 +92,7 @@ There is only **one writable copy of the schema in the forest**, held by the Sch
 3. On `dcs1803`: *Promote this server to a domain controller → Add a new domain to an existing forest* → Child Domain, parent `g18.lab`, name `child`, credentials `G18\Administrator`.
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/fcf2d98b-90c0-4ce4-aaea-8a6378389e1c" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/2beadf7a-9611-43ab-b9bd-56c7aa9ab970" />
 
 **What do you see?**
 - With `dcs1801` off, the promotion wizard on `dcs1803` stops at the first page with:
