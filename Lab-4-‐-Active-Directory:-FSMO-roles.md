@@ -137,7 +137,7 @@ A DC can keep creating objects with its own block even when the RID Master is of
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/cda1ff78-ccb1-4c19-95e3-f46790fdf6f8" />
 
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/0bfad9b4-4fcb-4055-a0f5-628e068e0433" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/43476148-0067-415b-95a0-2912a5c5054c" />
 
 **What do you see?**
 - The password reset of `test01` on `dcs1802` works.
@@ -169,8 +169,6 @@ A DC can keep creating objects with its own block even when the RID Master is of
 2. On `dcs1802`: *ADUC → right-click a user → Move...*, to try to move it to `child.g18.lab`.
 3. On `dcs1803`: create an OU `Moved` and move `childuser` into it.
 4. On `dcs1802`: *ADSI Edit → Default naming context → OU=G18 → OU=Groups → CN=cross_test → Properties → member*.
-
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/64d8b75d-8348-4c2a-9c02-9fb1faee8758" />
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/520c2a9c-4efe-4e0d-b7e7-9276f29ea094" />
 
